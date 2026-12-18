@@ -28,5 +28,5 @@ An anime-inspired web application that lets you create an AI-powered character a
 
 ## Features
 - **Character Creation:** Give your character a name, personality, and a rule for what they would *never* say.
-- **AI Chat:** Engage in a conversation powered by Gemini 4 Hydrogen.
+- **AI Chat:** Engage in a conversation powered by Gemini Hydrogen.
 - **Anime Aesthetic:** Sakura petal particles, beautiful glassmorphic UI, and cozy anime backgrounds.

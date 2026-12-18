@@ -34,7 +34,7 @@ track-5-moodjar/
 | Layer    | Technology                              |
 |----------|-----------------------------------------|
 | Backend  | Python, FastAPI, Uvicorn                |
-| AI       | Google Gemini 4 Hydrogen via Gemini platform (`google-genai`) |
+| AI       | Google Gemini Hydrogen via Gemini platform (`google-genai`) |
 | Frontend | Vanilla HTML/CSS/JS                     |
 | Fonts    | Lora + Inter (Google Fonts)             |
 | Design   | Warm pastel palette, glassmorphism, CSS bokeh & sunlight effects |
@@ -137,7 +137,7 @@ That's it! The backend serves the frontend automatically — no separate fronten
 ┌──────────────────┐     POST /api/generate     ┌──────────────────┐
 │     Frontend     │  ────────────────────────►  │  FastAPI Backend  │
 │                  │     { thought: "..." }      │                  │
-│  Input State     │                             │ Gemini 4 Hydrogen│
+│  Input State     │                             │ Gemini Hydrogen  │
 │  Loading State   │  ◄────────────────────────  │  generates JSON  │
 │  Result Card     │  { emoji, sentences[] }     │  comfort response│
 └──────────────────┘                             └──────────────────┘
@@ -187,13 +187,13 @@ This usually means one of:
 
 ### Which Gemini model is used?
 
-This app uses **Gemini 4 Hydrogen** (`gemini-4-hydrogen`) — Google's fast multimodal model. It's configured in `backend/main.py`:
+This app uses **Gemini Hydrogen** (`gemini-4-hydrogen`) — Google's fast multimodal model. It's configured in `backend/main.py`:
 
 ```python
 MODEL = "gemini-4-hydrogen"
 ```
 
-Gemini 4 Hydrogen is ideal for this project because:
+Gemini Hydrogen is ideal for this project because:
 - ⚡ **Fast** — typical response time is 2–4 seconds
 - 🎯 **Structured output** — supports `response_mime_type="application/json"` for reliable JSON responses
 - 🧠 **Smart enough** — produces warm, nuanced, context-aware text
@@ -213,7 +213,7 @@ The AI call uses these settings:
 
 | Parameter | Value | Why |
 |-----------|-------|-----|
-| `model` | `gemini-4-hydrogen` | Fast Gemini 4 model, great at structured output |
+| `model` | `gemini-4-hydrogen` | Fast Gemini model, great at structured output |
 | `temperature` | `0.8` | Slightly creative — produces warm, varied responses instead of robotic/repetitive ones |
 | `response_mime_type` | `application/json` | Forces Gemini to return valid JSON directly, avoiding unreliable text parsing |
 
@@ -289,7 +289,7 @@ else:
 To use a different Gemini model, edit the `MODEL` constant in `backend/main.py`:
 
 ```python
-# Default (fast, balanced Gemini 4 model)
+# Default (fast, balanced Gemini model)
 MODEL = "gemini-4-hydrogen"
 
 # Alternatives:

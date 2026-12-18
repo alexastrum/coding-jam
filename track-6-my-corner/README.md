@@ -35,7 +35,7 @@ my-corner/
 | Layer    | Technology                          |
 |----------|-------------------------------------|
 | Backend  | Python, FastAPI, Uvicorn            |
-| AI       | Google Gemini 4 Hydrogen (`google-genai`) |
+| AI       | Google Gemini Hydrogen (`google-genai`) |
 | Frontend | Vanilla HTML/CSS/JS                 |
 | Fonts    | Playfair Display + Inter (Google Fonts) |
 | Design   | Warm editorial style, CSS custom properties, seasonal themes |
@@ -105,7 +105,7 @@ Then open **http://localhost:8080**. Note that in this mode, API calls to `/api/
 ┌──────────────┐     POST /api/generate     ┌──────────────────┐
 │   Frontend   │  ───────────────────────►   │   FastAPI Backend │
 │  (3 screens) │     { blurb: "..." }        │                  │
-│              │                             │ Gemini 4 Hydrogen│
+│              │                             │ Gemini Hydrogen  │
 │  Setup       │   ◄───────────────────────  │  generates JSON  │
 │  Loading     │     { profile: {...} }      │  profile data    │
 │  Page        │                             └──────────────────┘

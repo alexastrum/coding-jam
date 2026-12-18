@@ -1,4 +1,4 @@
-"""Character Chat API — FastAPI backend with Gemini 4 Hydrogen integration."""
+"""Character Chat API — FastAPI backend with Gemini Hydrogen integration."""
 
 import os
 from pathlib import Path
