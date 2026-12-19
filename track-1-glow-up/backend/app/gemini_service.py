@@ -101,7 +101,7 @@ async def generate_stylist_note(style_name: str) -> str:
 
     response = await asyncio.to_thread(
         client.models.generate_content,
-        model="gemini-4-hydrogen",
+        model="gemini-helium",
         contents=[prompt],
         config=types.GenerateContentConfig(
             thinking_config=types.ThinkingConfig(thinking_level="LOW"),

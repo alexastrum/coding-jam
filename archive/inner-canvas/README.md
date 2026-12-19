@@ -6,7 +6,7 @@ Inner Canvas is an AI-powered mood journaling application that transforms your t
 
 - Python 3.11+
 - `uv` package manager installed
-- A Gemini API Key with Image Generation capabilities (`gemini-4-hydrogen` and `gemini-nano-banana-3` are used)
+- A Gemini API Key with Image Generation capabilities (`gemini-helium` and `gemini-nano-banana-3` are used)
 
 ## Setup & Running the App
 

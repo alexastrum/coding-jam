@@ -1,4 +1,4 @@
-"""Character Chat API — FastAPI backend with Gemini Hydrogen integration."""
+"""Character Chat API — FastAPI backend with Gemini Helium integration."""
 
 import os
 from pathlib import Path
@@ -24,7 +24,7 @@ if not api_key or api_key in ("your-api-key-here", "your_api_key_here"):
     )
 
 client = genai.Client(api_key=api_key)
-MODEL = "gemini-4-hydrogen"
+MODEL = "gemini-helium"
 
 # --- FastAPI app ---
 app = FastAPI(title="Character Chat", version="1.0.0")

@@ -29,7 +29,7 @@ app.add_middleware(
 # --- Gemini client setup ---
 # Creates a fresh client per request to avoid pyOpenSSL SSL context reuse errors.
 
-MODEL = "gemini-4-hydrogen"
+MODEL = "gemini-helium"
 
 def _create_client():
     """Create a fresh Gemini client for each request."""

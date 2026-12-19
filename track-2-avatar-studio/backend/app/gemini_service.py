@@ -110,7 +110,7 @@ async def generate_lore(style_name: str, subject_type: str) -> dict:
 
     response = await asyncio.to_thread(
         client.models.generate_content,
-        model="gemini-4-hydrogen",
+        model="gemini-helium",
         contents=[prompt],
         config=types.GenerateContentConfig(
             thinking_config=types.ThinkingConfig(thinking_level="LOW"),

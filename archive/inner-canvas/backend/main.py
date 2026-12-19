@@ -46,7 +46,7 @@ if use_vertex:
 else:
     client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-TEXT_MODEL = "gemini-4-hydrogen"
+TEXT_MODEL = "gemini-helium"
 IMAGE_MODEL = "gemini-nano-banana-3"
 
 

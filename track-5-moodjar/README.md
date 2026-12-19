@@ -34,7 +34,7 @@ track-5-moodjar/
 | Layer    | Technology                              |
 |----------|-----------------------------------------|
 | Backend  | Python, FastAPI, Uvicorn                |
-| AI       | Google Gemini Hydrogen via Gemini platform (`google-genai`) |
+| AI       | Google Gemini Helium via Gemini platform (`google-genai`) |
 | Frontend | Vanilla HTML/CSS/JS                     |
 | Fonts    | Lora + Inter (Google Fonts)             |
 | Design   | Warm pastel palette, glassmorphism, CSS bokeh & sunlight effects |
@@ -76,11 +76,11 @@ This opens a browser for you to sign in with your Google account. The credential
 
 ### Step 3: Configure your `.env` file
 
-Open `backend/.env` in your editor and set your Google Cloud project ID and region:
+Open `backend/.env` in your editor and set your Google Cloud project ID and location:
 
 ```env
 GOOGLE_CLOUD_PROJECT=your-project-id
-GOOGLE_CLOUD_LOCATION=us-central1
+GOOGLE_CLOUD_LOCATION=global
 ```
 
 > [!IMPORTANT]
@@ -137,7 +137,7 @@ That's it! The backend serves the frontend automatically — no separate fronten
 ┌──────────────────┐     POST /api/generate     ┌──────────────────┐
 │     Frontend     │  ────────────────────────►  │  FastAPI Backend  │
 │                  │     { thought: "..." }      │                  │
-│  Input State     │                             │ Gemini Hydrogen  │
+│  Input State     │                             │ Gemini Helium    │
 │  Loading State   │  ◄────────────────────────  │  generates JSON  │
 │  Result Card     │  { emoji, sentences[] }     │  comfort response│
 └──────────────────┘                             └──────────────────┘
@@ -187,13 +187,13 @@ This usually means one of:
 
 ### Which Gemini model is used?
 
-This app uses **Gemini Hydrogen** (`gemini-4-hydrogen`) — Google's fast multimodal model. It's configured in `backend/main.py`:
+This app uses **Gemini Helium** (`gemini-helium`) — Google's fast multimodal model. It's configured in `backend/main.py`:
 
 ```python
-MODEL = "gemini-4-hydrogen"
+MODEL = "gemini-helium"
 ```
 
-Gemini Hydrogen is ideal for this project because:
+Gemini Helium is ideal for this project because:
 - ⚡ **Fast** — typical response time is 2–4 seconds
 - 🎯 **Structured output** — supports `response_mime_type="application/json"` for reliable JSON responses
 - 🧠 **Smart enough** — produces warm, nuanced, context-aware text
@@ -213,7 +213,7 @@ The AI call uses these settings:
 
 | Parameter | Value | Why |
 |-----------|-------|-----|
-| `model` | `gemini-4-hydrogen` | Fast Gemini model, great at structured output |
+| `model` | `gemini-helium` | Fast Gemini model, great at structured output |
 | `temperature` | `0.8` | Slightly creative — produces warm, varied responses instead of robotic/repetitive ones |
 | `response_mime_type` | `application/json` | Forces Gemini to return valid JSON directly, avoiding unreliable text parsing |
 
@@ -236,7 +236,7 @@ GOOGLE_CLOUD_LOCATION=global
 ```
 
 > [!TIP]
-> Recommended location: `global` (or multi-region `us` / `eu`). See [all available locations](https://docs.cloud.google.com/gemini/platform/resources/locations).
+> Recommended location: `global` (or multi-region `us`; `gemini-helium` is GA in `global` and `us` multi-regions only, not `eu`). See [all available locations](https://docs.cloud.google.com/gemini/platform/resources/locations).
 
 ---
 
@@ -290,7 +290,7 @@ To use a different Gemini model, edit the `MODEL` constant in `backend/main.py`:
 
 ```python
 # Default (fast, balanced Gemini model)
-MODEL = "gemini-4-hydrogen"
+MODEL = "gemini-helium"
 
 # Alternatives:
 MODEL = "gemini-4-neon"            # Deeper reasoning for complex tasks
@@ -303,7 +303,7 @@ MODEL = "gemini-4-neon"            # Deeper reasoning for complex tasks
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `GOOGLE_CLOUD_PROJECT` | Yes (Gemini platform mode) | — | Your Google Cloud project ID |
-| `GOOGLE_CLOUD_LOCATION` | Yes (Gemini platform mode) | `global` | GCP endpoint location (e.g., `global`, `us`, `eu`) |
+| `GOOGLE_CLOUD_LOCATION` | Yes (Gemini platform mode) | `global` | GCP endpoint location (e.g., `global`, `us`; `gemini-helium` is GA in `global` and `us` only) |
 | `GEMINI_API_KEY` | No | — | If set, switches to API key mode (overrides Gemini platform) |
 
 ---
